@@ -56,6 +56,37 @@ uv run pytest -m integration               # live HAPI E2E for Diane audit flow
 
 All tool returns include a top-level `provenance: {fhir_server, fetched_at}`. FHIR errors return `{"error": "fhir_unavailable", "detail": "...", "provenance": {...}}` instead of raising. `patient_id` accepts either `"Patient/123"` or bare `"123"`.
 
+## Deploy a public URL (for Prompt Opinion)
+
+The MCP must be reachable from Prompt Opinion. Three options:
+
+### A. Cloudflared tunnel (fastest for a demo)
+
+```bash
+# Terminal 1 — run the MCP over HTTP
+python -m lookcloser_mcp --http --port 8080
+# Terminal 2 — expose it
+cloudflared tunnel --url http://localhost:8080
+```
+Use the printed `https://*.trycloudflare.com/mcp` URL in Prompt Opinion.
+
+### B. Fly.io
+
+```bash
+fly launch --no-deploy        # accepts fly.toml as-is; pick org/region
+fly deploy
+```
+Public URL: `https://lookcloser-mcp.fly.dev/mcp`
+
+### C. Railway
+
+```bash
+railway init && railway up
+```
+Set start command to `uv run python -m lookcloser_mcp --http --port $PORT --host 0.0.0.0` if Railway doesn't pick it from the Dockerfile.
+
+The MCP correctly returns HTTP 400 `{"error":{"code":-32600,"message":"Bad Request: Missing session ID"}}` for an unauthenticated POST to `/mcp` — that's the protocol-compliant response before `initialize`. Use the [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) to actually call tools.
+
 ## Project layout
 
 ```
