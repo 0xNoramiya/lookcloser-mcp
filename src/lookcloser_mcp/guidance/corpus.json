@@ -1,0 +1,58 @@
+[
+  {
+    "citation_id": "fleischner-2017",
+    "finding_type_keywords": ["pulmonary nodule", "lung nodule", "solid nodule", "subsolid nodule"],
+    "year": 2017,
+    "source": "Fleischner Society",
+    "snippet": "Solid nodules <6 mm in low-risk patients: no routine follow-up. 6-8 mm: CT at 6-12 months. >8 mm: consider CT, PET/CT, or tissue sampling at 3 months. Subsolid nodules require longer-term follow-up.",
+    "url": "https://pubs.rsna.org/doi/10.1148/radiol.2017161659"
+  },
+  {
+    "citation_id": "aace-aaes-2009",
+    "finding_type_keywords": ["adrenal incidentaloma", "adrenal mass", "adrenal nodule"],
+    "year": 2009,
+    "source": "AACE/AAES",
+    "snippet": "All adrenal incidentalomas require dedicated adrenal protocol CT and biochemical evaluation for hormonal hyperfunction (cortisol, aldosterone, metanephrines). Surgical referral if >4 cm or functional. Repeat imaging at 3-6 months and 1-2 years if non-functional and indeterminate.",
+    "url": "https://www.endocrinepractice.org/article/S1530-891X(20)44053-2/fulltext"
+  },
+  {
+    "citation_id": "ese-2016",
+    "finding_type_keywords": ["adrenal incidentaloma", "adrenal mass"],
+    "year": 2016,
+    "source": "European Society of Endocrinology",
+    "snippet": "Adrenal incidentalomas <4 cm with benign imaging features and no hormonal excess: no further imaging required after initial workup. Otherwise repeat adrenal CT at 6-12 months.",
+    "url": "https://academic.oup.com/ejendo/article/175/2/G1/6660934"
+  },
+  {
+    "citation_id": "ata-2015",
+    "finding_type_keywords": ["thyroid nodule", "thyroid lesion"],
+    "year": 2015,
+    "source": "American Thyroid Association",
+    "snippet": "Thyroid nodules ≥1 cm with high-suspicion sonographic pattern require FNA. Sub-centimeter nodules generally observed unless high-risk features. Follow-up ultrasound timing depends on TI-RADS category.",
+    "url": "https://www.liebertpub.com/doi/10.1089/thy.2015.0020"
+  },
+  {
+    "citation_id": "li-rads",
+    "finding_type_keywords": ["hepatic lesion", "liver lesion", "liver mass"],
+    "year": 2018,
+    "source": "ACR LI-RADS",
+    "snippet": "Indeterminate hepatic observations in at-risk patients: classify per LI-RADS. LR-3 follow up at 3-6 months. LR-4/5 require multiphase CT or MRI workup and hepatology referral.",
+    "url": "https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/LI-RADS"
+  },
+  {
+    "citation_id": "bosniak-2019",
+    "finding_type_keywords": ["renal lesion", "renal mass", "kidney cyst", "renal cyst"],
+    "year": 2019,
+    "source": "Bosniak Classification (updated)",
+    "snippet": "Renal cystic masses Bosniak I-II: benign, no follow-up. IIF: surveillance imaging at 6 months then yearly. III: partial nephrectomy or active surveillance. IV: surgical management.",
+    "url": "https://pubs.rsna.org/doi/10.1148/radiol.2019182646"
+  },
+  {
+    "citation_id": "sru-2019",
+    "finding_type_keywords": ["adnexal", "ovarian cyst", "ovarian lesion"],
+    "year": 2019,
+    "source": "Society of Radiologists in Ultrasound",
+    "snippet": "Premenopausal simple cysts <5 cm: no follow-up. 5-7 cm: yearly ultrasound. Postmenopausal simple cysts <1 cm: ignore; 1-7 cm: yearly ultrasound; >7 cm: MRI or surgical evaluation.",
+    "url": "https://pubs.rsna.org/doi/10.1148/radiol.2019192059"
+  }
+]
