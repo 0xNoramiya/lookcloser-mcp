@@ -19,6 +19,10 @@ from pathlib import Path
 
 import httpx
 
+# Local import (seed_fhir.py and _uuids.py both live in scripts/).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _uuids import label_uuid  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo-data"
 IDS_FILE = DEMO / "patient_ids.json"
@@ -115,15 +119,15 @@ def phase_1(base: str) -> dict:
     locs = harvest_locations(bundle, resp)
     print(f"  → {len(locs)} resources created")
     diane = {
-        "patient_id": locs.get("urn:uuid:diane-patient"),
-        "pcp_practitioner_id": locs.get("urn:uuid:dr-tan"),
-        "radiologist_practitioner_id": locs.get("urn:uuid:dr-wijaya"),
-        "ed_doc_practitioner_id": locs.get("urn:uuid:dr-trauma-team"),
-        "care_team_id": locs.get("urn:uuid:diane-careteam"),
-        "ed_encounter_id": locs.get("urn:uuid:diane-ed-enc"),
-        "splenic_condition_id": locs.get("urn:uuid:diane-splenic-contusion"),
-        "imaging_study_id": locs.get("urn:uuid:diane-ct-study"),
-        "index_report_id": locs.get("urn:uuid:diane-dr-index"),
+        "patient_id": locs.get(label_uuid("diane-patient")),
+        "pcp_practitioner_id": locs.get(label_uuid("dr-tan")),
+        "radiologist_practitioner_id": locs.get(label_uuid("dr-wijaya")),
+        "ed_doc_practitioner_id": locs.get(label_uuid("dr-trauma-team")),
+        "care_team_id": locs.get(label_uuid("diane-careteam")),
+        "ed_encounter_id": locs.get(label_uuid("diane-ed-enc")),
+        "splenic_condition_id": locs.get(label_uuid("diane-splenic-contusion")),
+        "imaging_study_id": locs.get(label_uuid("diane-ct-study")),
+        "index_report_id": locs.get(label_uuid("diane-dr-index")),
     }
     state["scenarios"]["adrenal_incidentaloma"] = diane
     print(f"  Diane = {diane['patient_id']}, index = {diane['index_report_id']}")
@@ -138,12 +142,12 @@ def phase_1(base: str) -> dict:
     locs = harvest_locations(bundle, resp)
     print(f"  → {len(locs)} resources created")
     hari = {
-        "patient_id": locs.get("urn:uuid:hari-patient"),
-        "pcp_practitioner_id": locs.get("urn:uuid:dr-hartono"),
-        "care_team_id": locs.get("urn:uuid:hari-careteam"),
-        "original_report_id": locs.get("urn:uuid:hari-dr-orig"),
-        "followup_order_id": locs.get("urn:uuid:hari-sr-followup"),
-        "followup_report_id": locs.get("urn:uuid:hari-dr-followup"),
+        "patient_id": locs.get(label_uuid("hari-patient")),
+        "pcp_practitioner_id": locs.get(label_uuid("dr-hartono")),
+        "care_team_id": locs.get(label_uuid("hari-careteam")),
+        "original_report_id": locs.get(label_uuid("hari-dr-orig")),
+        "followup_order_id": locs.get(label_uuid("hari-sr-followup")),
+        "followup_report_id": locs.get(label_uuid("hari-dr-followup")),
     }
     state["scenarios"]["pulmonary_nodule"] = hari
     print(f"  Hari = {hari['patient_id']}, followup = {hari['followup_report_id']}")
@@ -168,10 +172,10 @@ def phase_2(base: str) -> dict:
     resp = post_bundle(base, bundle)
     locs = harvest_locations(bundle, resp)
     print(f"  → {len(locs)} resources created")
-    diane["post_seed_visit_id"] = locs.get("urn:uuid:diane-post-enc")
-    diane["post_seed_note_id"] = locs.get("urn:uuid:diane-post-note")
-    diane["upcoming_ortho_encounter_id"] = locs.get("urn:uuid:diane-planned-ortho-enc")
-    diane["ortho_practitioner_id"] = locs.get("urn:uuid:dr-ortho")
+    diane["post_seed_visit_id"] = locs.get(label_uuid("diane-post-enc"))
+    diane["post_seed_note_id"] = locs.get(label_uuid("diane-post-note"))
+    diane["upcoming_ortho_encounter_id"] = locs.get(label_uuid("diane-planned-ortho-enc"))
+    diane["ortho_practitioner_id"] = locs.get(label_uuid("dr-ortho"))
     state["scenarios"]["adrenal_incidentaloma"] = diane
     print(
         f"  visit = {diane['post_seed_visit_id']}, "

@@ -3,7 +3,7 @@
   "type": "transaction",
   "entry": [
     {
-      "fullUrl": "urn:uuid:dr-ortho",
+      "fullUrl": "urn:uuid:5485c72e-f75f-5501-b0ff-ed8e05e4d164",
       "resource": {
         "resourceType": "Practitioner",
         "name": [
@@ -39,7 +39,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:diane-post-enc",
+      "fullUrl": "urn:uuid:1cbe57cc-64a7-5cde-ad6d-af58d557cc34",
       "resource": {
         "resourceType": "Encounter",
         "status": "finished",
@@ -75,7 +75,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:diane-post-note",
+      "fullUrl": "urn:uuid:fc1c7803-d3b8-520d-8186-9477f8d9028b",
       "resource": {
         "resourceType": "DocumentReference",
         "status": "current",
@@ -111,7 +111,7 @@
         "context": {
           "encounter": [
             {
-              "reference": "urn:uuid:diane-post-enc"
+              "reference": "urn:uuid:1cbe57cc-64a7-5cde-ad6d-af58d557cc34"
             }
           ]
         },
@@ -123,7 +123,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:diane-planned-ortho-enc",
+      "fullUrl": "urn:uuid:ecd4a5ad-a5b1-5c9a-b3a5-9010b1d3b300",
       "resource": {
         "resourceType": "Encounter",
         "status": "planned",
@@ -138,7 +138,7 @@
         "participant": [
           {
             "individual": {
-              "reference": "urn:uuid:dr-ortho",
+              "reference": "urn:uuid:5485c72e-f75f-5501-b0ff-ed8e05e4d164",
               "display": "Dr. Sari Pranoto"
             }
           }

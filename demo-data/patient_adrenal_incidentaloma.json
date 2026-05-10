@@ -3,7 +3,7 @@
   "type": "transaction",
   "entry": [
     {
-      "fullUrl": "urn:uuid:diane-patient",
+      "fullUrl": "urn:uuid:7d9d7ecb-8bec-5c4c-96f5-fac73b27cc04",
       "resource": {
         "resourceType": "Patient",
         "identifier": [
@@ -37,7 +37,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:dr-tan",
+      "fullUrl": "urn:uuid:a9973203-87f1-5d81-873f-119ea17ed4de",
       "resource": {
         "resourceType": "Practitioner",
         "name": [
@@ -73,7 +73,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:dr-wijaya",
+      "fullUrl": "urn:uuid:e4e53bca-b13c-554b-9668-c54e9560c4ab",
       "resource": {
         "resourceType": "Practitioner",
         "name": [
@@ -109,7 +109,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:dr-trauma-team",
+      "fullUrl": "urn:uuid:32c2d1be-0969-56ab-bfac-cad38589d312",
       "resource": {
         "resourceType": "Practitioner",
         "name": [
@@ -145,12 +145,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:diane-careteam",
+      "fullUrl": "urn:uuid:2948adae-ab5e-5aee-9fdb-71440a6f3abb",
       "resource": {
         "resourceType": "CareTeam",
         "status": "active",
         "subject": {
-          "reference": "urn:uuid:diane-patient"
+          "reference": "urn:uuid:7d9d7ecb-8bec-5c4c-96f5-fac73b27cc04"
         },
         "participant": [
           {
@@ -167,7 +167,7 @@
               }
             ],
             "member": {
-              "reference": "urn:uuid:dr-tan",
+              "reference": "urn:uuid:a9973203-87f1-5d81-873f-119ea17ed4de",
               "display": "Dr. Maria Tan"
             }
           }
@@ -179,7 +179,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:diane-ed-enc",
+      "fullUrl": "urn:uuid:32a3e46f-8c89-5aa3-9c4d-597402d316b3",
       "resource": {
         "resourceType": "Encounter",
         "status": "finished",
@@ -189,12 +189,12 @@
           "display": "emergency"
         },
         "subject": {
-          "reference": "urn:uuid:diane-patient"
+          "reference": "urn:uuid:7d9d7ecb-8bec-5c4c-96f5-fac73b27cc04"
         },
         "participant": [
           {
             "individual": {
-              "reference": "urn:uuid:dr-trauma-team",
+              "reference": "urn:uuid:32c2d1be-0969-56ab-bfac-cad38589d312",
               "display": "Dr. Trauma Team"
             }
           }
@@ -215,7 +215,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:diane-splenic-contusion",
+      "fullUrl": "urn:uuid:05612cd2-1de0-5bcb-a0c7-4d8965d92bee",
       "resource": {
         "resourceType": "Condition",
         "clinicalStatus": {
@@ -237,10 +237,10 @@
           "text": "Splenic contusion (grade II)"
         },
         "subject": {
-          "reference": "urn:uuid:diane-patient"
+          "reference": "urn:uuid:7d9d7ecb-8bec-5c4c-96f5-fac73b27cc04"
         },
         "encounter": {
-          "reference": "urn:uuid:diane-ed-enc"
+          "reference": "urn:uuid:32a3e46f-8c89-5aa3-9c4d-597402d316b3"
         },
         "onsetDateTime": "2026-05-09",
         "recordedDate": "2026-05-09"
@@ -251,15 +251,15 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:diane-ct-study",
+      "fullUrl": "urn:uuid:baa9f7f7-c50e-592f-a759-d2cb1341d02a",
       "resource": {
         "resourceType": "ImagingStudy",
         "status": "available",
         "subject": {
-          "reference": "urn:uuid:diane-patient"
+          "reference": "urn:uuid:7d9d7ecb-8bec-5c4c-96f5-fac73b27cc04"
         },
         "encounter": {
-          "reference": "urn:uuid:diane-ed-enc"
+          "reference": "urn:uuid:32a3e46f-8c89-5aa3-9c4d-597402d316b3"
         },
         "started": "2026-05-09T08:15:00+08:00",
         "modality": [
@@ -276,7 +276,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:diane-dr-index",
+      "fullUrl": "urn:uuid:006fcd31-8ccb-51b6-9c01-2456c8c9cd00",
       "resource": {
         "resourceType": "DiagnosticReport",
         "status": "final",
@@ -302,22 +302,22 @@
           "text": "CT Abdomen and Pelvis with contrast"
         },
         "subject": {
-          "reference": "urn:uuid:diane-patient"
+          "reference": "urn:uuid:7d9d7ecb-8bec-5c4c-96f5-fac73b27cc04"
         },
         "encounter": {
-          "reference": "urn:uuid:diane-ed-enc"
+          "reference": "urn:uuid:32a3e46f-8c89-5aa3-9c4d-597402d316b3"
         },
         "effectiveDateTime": "2026-05-09T08:30:00+08:00",
         "issued": "2026-05-09T09:00:00+08:00",
         "performer": [
           {
-            "reference": "urn:uuid:dr-wijaya",
+            "reference": "urn:uuid:e4e53bca-b13c-554b-9668-c54e9560c4ab",
             "display": "Dr. Anita Wijaya"
           }
         ],
         "imagingStudy": [
           {
-            "reference": "urn:uuid:diane-ct-study"
+            "reference": "urn:uuid:baa9f7f7-c50e-592f-a759-d2cb1341d02a"
           }
         ],
         "presentedForm": [

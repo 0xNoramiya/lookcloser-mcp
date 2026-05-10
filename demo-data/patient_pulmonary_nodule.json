@@ -3,7 +3,7 @@
   "type": "transaction",
   "entry": [
     {
-      "fullUrl": "urn:uuid:hari-patient",
+      "fullUrl": "urn:uuid:4583a9c2-7ddf-5ed3-95ea-262dee0f6ef5",
       "resource": {
         "resourceType": "Patient",
         "identifier": [
@@ -37,7 +37,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:dr-hartono",
+      "fullUrl": "urn:uuid:9a80ca93-190a-51aa-8e69-33fb35ff0f0d",
       "resource": {
         "resourceType": "Practitioner",
         "name": [
@@ -73,12 +73,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:hari-careteam",
+      "fullUrl": "urn:uuid:82d48524-d5ce-50fb-a68e-e9d4a87f95b3",
       "resource": {
         "resourceType": "CareTeam",
         "status": "active",
         "subject": {
-          "reference": "urn:uuid:hari-patient"
+          "reference": "urn:uuid:4583a9c2-7ddf-5ed3-95ea-262dee0f6ef5"
         },
         "participant": [
           {
@@ -95,7 +95,7 @@
               }
             ],
             "member": {
-              "reference": "urn:uuid:dr-hartono",
+              "reference": "urn:uuid:9a80ca93-190a-51aa-8e69-33fb35ff0f0d",
               "display": "Dr. Budi Hartono"
             }
           }
@@ -107,7 +107,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:hari-dr-orig",
+      "fullUrl": "urn:uuid:b784dbe8-87a1-53ea-8ef0-f1e683e6afab",
       "resource": {
         "resourceType": "DiagnosticReport",
         "status": "final",
@@ -133,7 +133,7 @@
           "text": "CT Chest with contrast"
         },
         "subject": {
-          "reference": "urn:uuid:hari-patient"
+          "reference": "urn:uuid:4583a9c2-7ddf-5ed3-95ea-262dee0f6ef5"
         },
         "effectiveDateTime": "2026-02-01T10:30:00+08:00",
         "issued": "2026-02-01T11:00:00+08:00",
@@ -152,7 +152,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:hari-sr-followup",
+      "fullUrl": "urn:uuid:3c55fc9f-6494-5645-81cc-14a8e23c5585",
       "resource": {
         "resourceType": "ServiceRequest",
         "status": "completed",
@@ -180,11 +180,11 @@
           "text": "Follow-up CT chest"
         },
         "subject": {
-          "reference": "urn:uuid:hari-patient"
+          "reference": "urn:uuid:4583a9c2-7ddf-5ed3-95ea-262dee0f6ef5"
         },
         "authoredOn": "2026-02-05T09:00:00+08:00",
         "requester": {
-          "reference": "urn:uuid:dr-hartono",
+          "reference": "urn:uuid:9a80ca93-190a-51aa-8e69-33fb35ff0f0d",
           "display": "Dr. Budi Hartono"
         },
         "reasonCode": [
@@ -199,7 +199,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:hari-dr-followup",
+      "fullUrl": "urn:uuid:b6103624-a8d3-574f-a419-e63985e17d74",
       "resource": {
         "resourceType": "DiagnosticReport",
         "status": "final",
@@ -225,11 +225,11 @@
           "text": "CT Chest with contrast (3-month follow-up)"
         },
         "subject": {
-          "reference": "urn:uuid:hari-patient"
+          "reference": "urn:uuid:4583a9c2-7ddf-5ed3-95ea-262dee0f6ef5"
         },
         "basedOn": [
           {
-            "reference": "urn:uuid:hari-sr-followup"
+            "reference": "urn:uuid:3c55fc9f-6494-5645-81cc-14a8e23c5585"
           }
         ],
         "effectiveDateTime": "2026-05-01T10:30:00+08:00",
