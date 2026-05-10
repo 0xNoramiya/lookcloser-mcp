@@ -1,0 +1,338 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:diane-patient",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "https://lookcloser.demo/patient-id",
+            "value": "LOOKCLOSER-DEMO-001"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "given": [
+              "Diane"
+            ],
+            "family": "Suryanto"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1968-03-14",
+        "address": [
+          {
+            "city": "Banjarmasin",
+            "country": "ID",
+            "use": "home"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dr-tan",
+      "resource": {
+        "resourceType": "Practitioner",
+        "name": [
+          {
+            "use": "official",
+            "prefix": [
+              "Dr."
+            ],
+            "given": [
+              "Maria"
+            ],
+            "family": "Tan"
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://nucc.org/provider-taxonomy",
+                  "code": "207Q00000X",
+                  "display": "Family Medicine"
+                }
+              ],
+              "text": "Family Medicine"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dr-wijaya",
+      "resource": {
+        "resourceType": "Practitioner",
+        "name": [
+          {
+            "use": "official",
+            "prefix": [
+              "Dr."
+            ],
+            "given": [
+              "Anita"
+            ],
+            "family": "Wijaya"
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://nucc.org/provider-taxonomy",
+                  "code": "2085R0202X",
+                  "display": "Diagnostic Radiology"
+                }
+              ],
+              "text": "Radiology"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dr-trauma-team",
+      "resource": {
+        "resourceType": "Practitioner",
+        "name": [
+          {
+            "use": "official",
+            "prefix": [
+              "Dr."
+            ],
+            "given": [
+              "Trauma"
+            ],
+            "family": "Team"
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://nucc.org/provider-taxonomy",
+                  "code": "207P00000X",
+                  "display": "Emergency Medicine"
+                }
+              ],
+              "text": "Emergency Medicine"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:diane-careteam",
+      "resource": {
+        "resourceType": "CareTeam",
+        "status": "active",
+        "subject": {
+          "reference": "urn:uuid:diane-patient"
+        },
+        "participant": [
+          {
+            "role": [
+              {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "LA27976-2",
+                    "display": "Patient's primary care provider"
+                  }
+                ],
+                "text": "Primary care provider"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:dr-tan",
+              "display": "Dr. Maria Tan"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "CareTeam"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:diane-ed-enc",
+      "resource": {
+        "resourceType": "Encounter",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "EMER",
+          "display": "emergency"
+        },
+        "subject": {
+          "reference": "urn:uuid:diane-patient"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:dr-trauma-team",
+              "display": "Dr. Trauma Team"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-05-09T07:45:00+08:00",
+          "end": "2026-05-09T11:00:00+08:00"
+        },
+        "reasonCode": [
+          {
+            "text": "Fall with abdominal pain"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Encounter"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:diane-splenic-contusion",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "S36.020A",
+              "display": "Contusion of spleen, initial encounter"
+            }
+          ],
+          "text": "Splenic contusion (grade II)"
+        },
+        "subject": {
+          "reference": "urn:uuid:diane-patient"
+        },
+        "encounter": {
+          "reference": "urn:uuid:diane-ed-enc"
+        },
+        "onsetDateTime": "2026-05-09",
+        "recordedDate": "2026-05-09"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:diane-ct-study",
+      "resource": {
+        "resourceType": "ImagingStudy",
+        "status": "available",
+        "subject": {
+          "reference": "urn:uuid:diane-patient"
+        },
+        "encounter": {
+          "reference": "urn:uuid:diane-ed-enc"
+        },
+        "started": "2026-05-09T08:15:00+08:00",
+        "modality": [
+          {
+            "system": "http://dicom.nema.org/resources/ontology/DCM",
+            "code": "CT"
+          }
+        ],
+        "description": "CT abdomen and pelvis with IV contrast"
+      },
+      "request": {
+        "method": "POST",
+        "url": "ImagingStudy"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:diane-dr-index",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD",
+                "display": "Radiology"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "24558-9",
+              "display": "CT Abdomen and Pelvis W contrast IV"
+            }
+          ],
+          "text": "CT Abdomen and Pelvis with contrast"
+        },
+        "subject": {
+          "reference": "urn:uuid:diane-patient"
+        },
+        "encounter": {
+          "reference": "urn:uuid:diane-ed-enc"
+        },
+        "effectiveDateTime": "2026-05-09T08:30:00+08:00",
+        "issued": "2026-05-09T09:00:00+08:00",
+        "performer": [
+          {
+            "reference": "urn:uuid:dr-wijaya",
+            "display": "Dr. Anita Wijaya"
+          }
+        ],
+        "imagingStudy": [
+          {
+            "reference": "urn:uuid:diane-ct-study"
+          }
+        ],
+        "presentedForm": [
+          {
+            "contentType": "text/plain",
+            "data": "Q1QgQUJET01FTiBBTkQgUEVMVklTIFdJVEggQ09OVFJBU1QKCkNMSU5JQ0FMIEhJU1RPUlk6IDU4LXllYXItb2xkIGZlbWFsZSwgc3RhdHVzIHBvc3QgZmFsbCwgZXZhbHVhdGUgZm9yIGludHJhLWFiZG9taW5hbCBpbmp1cnkuCgpURUNITklRVUU6IE11bHRpZGV0ZWN0b3IgQ1Qgb2YgdGhlIGFiZG9tZW4gYW5kIHBlbHZpcyB3aXRoIElWIGNvbnRyYXN0LgoKRklORElOR1M6CkxJVkVSOiBObyBmb2NhbCBsZXNpb24sIG5vcm1hbCBjb250b3VyLgpTUExFRU46IEEgMi4zIGNtIGh5cG9kZW5zZSBsZXNpb24gaXMgaWRlbnRpZmllZCBpbiB0aGUgc3BsZW5pYyBwYXJlbmNoeW1hIGNvbnNpc3RlbnQgd2l0aCBncmFkZSBJSSBjb250dXNpb24uIE5vIGFjdGl2ZSBleHRyYXZhc2F0aW9uLiBObyBzdWJjYXBzdWxhciBoZW1hdG9tYS4KUEFOQ1JFQVM6IE5vcm1hbC4KS0lETkVZUzogTm9ybWFsIGJpbGF0ZXJhbCBlbmhhbmNlbWVudCwgbm8gaHlkcm9uZXBocm9zaXMuCkFEUkVOQUwgR0xBTkRTOiBJbmNpZGVudGFsIG5vdGUgaXMgbWFkZSBvZiBhIDEuNCBjbSBsZWZ0IGFkcmVuYWwgbWFzcyB3aXRoIG1pbGRseSBoZXRlcm9nZW5lb3VzIGVuaGFuY2VtZW50LiBUaGUgcmlnaHQgYWRyZW5hbCBnbGFuZCBpcyBub3JtYWwuCkJPV0VMOiBObyBwbmV1bW9wZXJpdG9uZXVtLCBubyBib3dlbCB3YWxsIHRoaWNrZW5pbmcuClBFTFZJUzogTm8gZmx1aWQgY29sbGVjdGlvbi4gQmxhZGRlciB1bnJlbWFya2FibGUuCk9TU0VPVVMgU1RSVUNUVVJFUzogTm8gYWN1dGUgZnJhY3R1cmUuCgpJTVBSRVNTSU9OOgoxLiBHcmFkZSBJSSBzcGxlbmljIGNvbnR1c2lvbi4gTm8gYWN0aXZlIGV4dHJhdmFzYXRpb24uCjIuIEluY2lkZW50YWwgMS40IGNtIGxlZnQgYWRyZW5hbCBtYXNzIHdpdGggbWlsZGx5IGhldGVyb2dlbmVvdXMgZW5oYW5jZW1lbnQuIFJlY29tbWVuZCBkZWRpY2F0ZWQgYWRyZW5hbCBwcm90b2NvbCBDVCBhbmQgZW5kb2NyaW5lIGZvbGxvdy11cCB3aXRoaW4gMyB0byA2IG1vbnRocy4K",
+            "title": "Full radiology report"
+          }
+        ],
+        "conclusion": "1. Grade II splenic contusion. No active extravasation.\n2. Incidental 1.4 cm left adrenal mass with mildly heterogeneous enhancement. Recommend dedicated adrenal protocol CT and endocrine follow-up within 3 to 6 months."
+      },
+      "request": {
+        "method": "POST",
+        "url": "DiagnosticReport"
+      }
+    }
+  ]
+}
