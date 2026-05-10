@@ -6,6 +6,7 @@ import logging
 import os
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 from .fhir_client import FHIRClient
 from .tools import (
@@ -20,7 +21,15 @@ from .tools import (
 )
 
 logger = logging.getLogger(__name__)
-mcp = FastMCP("lookcloser-fhir")
+
+# Disable DNS-rebinding protection so the server can run on any host.
+# (Public deploy means the Host header will be the deploy hostname, not localhost.
+# This MCP exposes only public-sandbox FHIR data and TLS terminates upstream.)
+_TRANSPORT_SECURITY = TransportSecuritySettings(
+    enable_dns_rebinding_protection=False,
+)
+
+mcp = FastMCP("lookcloser-fhir", transport_security=_TRANSPORT_SECURITY)
 
 
 def _client() -> FHIRClient:
