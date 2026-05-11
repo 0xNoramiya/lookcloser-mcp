@@ -115,6 +115,24 @@ async def create_task(
     return item
 
 
+async def get_task(client: FHIRClient, task_id: str) -> dict[str, Any]:
+    _, tid = split_reference(normalize_reference(task_id, "Task"))
+    provenance = make_provenance(client)
+    try:
+        task = await client.read("Task", tid)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("FHIR Task read failed: %s", exc)
+        return {
+            "error": "fhir_unavailable",
+            "detail": str(exc),
+            "task_id": f"Task/{tid}",
+            "provenance": provenance,
+        }
+    item = _task_to_item(task)
+    item["provenance"] = provenance
+    return item
+
+
 async def search_tasks(
     client: FHIRClient,
     patient_id: str,

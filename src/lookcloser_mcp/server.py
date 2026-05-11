@@ -192,6 +192,19 @@ async def fhir_create_task(
 
 
 @mcp.tool()
+async def fhir_get_task(task_id: str) -> dict:
+    """Get a single Task by ID.
+
+    Returns the same shape as fhir_search_tasks items (including the decoded
+    structured_recommendation extension, owner, focus, deadline, note history).
+
+    Args:
+        task_id: 'Task/abc' or 'abc'.
+    """
+    return await tasks.get_task(_client(), task_id)
+
+
+@mcp.tool()
 async def fhir_search_tasks(
     patient_id: str,
     status: str | None = None,

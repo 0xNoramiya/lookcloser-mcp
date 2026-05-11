@@ -294,6 +294,30 @@ async def test_update_task_status_appends_note(httpx_mock, client):
     assert len(out["note"]) == 1
 
 
+# --------------------------- 10b. fhir_get_task decodes extension
+async def test_get_task_decodes_structured_recommendation(httpx_mock, client):
+    rec = {"finding": "adrenal mass", "window_months": [3, 6]}
+    httpx_mock.add_response(
+        url=f"{BASE}/Task/task1",
+        json={
+            "resourceType": "Task", "id": "task1",
+            "status": "ready", "businessStatus": {"text": "awaiting_audit"},
+            "for": {"reference": "Patient/123"},
+            "focus": {"reference": "DiagnosticReport/dr1"},
+            "owner": {"reference": "Practitioner/pcp1"},
+            "restriction": {"period": {"end": "2026-08-09"}},
+            "extension": [{"url": "https://lookcloser.demo/structured-recommendation",
+                            "valueString": json.dumps(rec)}],
+        },
+    )
+    out = await tasks.get_task(client, "Task/task1")
+    assert out["resource_id"] == "Task/task1"
+    assert out["business_status"] == "awaiting_audit"
+    assert out["structured_recommendation"] == rec
+    assert out["deadline"] == "2026-08-09"
+    assert out["provenance"]["fhir_server"] == BASE
+
+
 # --------------------------- 11. Guidance lookup
 def test_guidance_lookup_returns_match_for_adrenal():
     out = guidance.finding_followup_guidance("1.4 cm left adrenal mass")
